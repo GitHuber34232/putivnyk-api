@@ -10,12 +10,18 @@
   "engines": {
     "node": ">=18.0.0"
   },
-  "keywords": ["kyiv", "tours", "events", "api"],
+  "keywords": [
+    "kyiv",
+    "tours",
+    "events",
+    "api"
+  ],
   "license": "MIT",
   "dependencies": {
-    "express": "^4.21.0",
+    "cheerio": "^1.2.0",
+    "compression": "^1.7.5",
     "cors": "^2.8.5",
-    "helmet": "^8.0.0",
-    "compression": "^1.7.5"
+    "express": "^4.21.0",
+    "helmet": "^8.0.0"
   }
 }

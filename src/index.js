@@ -15,8 +15,17 @@ app.use(express.json());
 app.get("/", (_req, res) => {
   res.json({
     service: "putivnyk-api",
-    version: "1.0.0",
+    version: "2.0.0",
     status: "ok",
+    description: "Live events from Kyiv theaters, museums & venues",
+    sources: [
+      "opera.com.ua",
+      "molodyytheatre.com",
+      "ft.org.ua",
+      "artarsenal.in.ua",
+      "khanenko.museum",
+      "vdng.ua",
+    ],
   });
 });
 

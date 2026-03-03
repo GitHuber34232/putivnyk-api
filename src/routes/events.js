@@ -1,15 +1,8 @@
 const express = require("express");
 const router = express.Router();
-const path = require("path");
-const eventsUk = require(path.join(__dirname, "../../data/events_uk.json"));
-const eventsEn = require(path.join(__dirname, "../../data/events_en.json"));
+const { getEvents, getCacheInfo } = require("../scrapers");
 
-const dataByLang = {
-  uk: eventsUk,
-  en: eventsEn,
-};
-
-router.get("/", (req, res) => {
+router.get("/", async (req, res) => {
   const city = (req.query.city || "kyiv").toLowerCase();
   const lang = (req.query.lang || "uk").toLowerCase();
 
@@ -17,8 +10,17 @@ router.get("/", (req, res) => {
     return res.json([]);
   }
 
-  const events = dataByLang[lang] || dataByLang["uk"];
-  res.json(events);
+  try {
+    const events = await getEvents();
+    res.json(events);
+  } catch (err) {
+    console.error("[events] Error:", err.message);
+    res.status(500).json({ error: "Failed to fetch events" });
+  }
+});
+
+router.get("/status", (req, res) => {
+  res.json(getCacheInfo());
 });
 
 module.exports = router;
